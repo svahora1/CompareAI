@@ -1,0 +1,1108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CompareAI - Smart Product Comparison</title>
+
+    <style>
+        :root {
+            --navy: #142b4a;
+            --blue: #2563eb;
+            --teal: #0d9488;
+            --green: #15803d;
+            --green-light: #ecfdf3;
+            --amber: #b45309;
+            --amber-light: #fffbeb;
+            --red: #b91c1c;
+            --background: #f3f6fb;
+            --white: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--blue);
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: var(--navy);
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand span {
+            color: #5eead4;
+        }
+
+        .nav-label {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        /* MAIN CONTENT */
+
+        .container {
+            max-width: 1600px;
+            width: 94%;
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-size: 31px;
+            margin: 0 0 5px;
+            color: var(--navy);
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* GENERAL CARDS */
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.045);
+        }
+
+        /* WINNER CARD */
+
+        .winner {
+            position: relative;
+            overflow: hidden;
+            padding: 30px;
+            margin: 25px auto;
+            border: 1px solid #86d6ad;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #ffffff, #ecfdf3);
+            box-shadow: 0 10px 28px rgba(21, 128, 61, 0.09);
+        }
+
+        .winner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 7px;
+            height: 100%;
+            background: var(--green);
+        }
+
+        .winner-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .winner-label {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 30px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .winner h2 {
+            color: var(--navy);
+            margin: 8px 0;
+            font-size: 24px;
+        }
+
+        .winner h3 {
+            font-size: 19px;
+            overflow-wrap: anywhere;
+        }
+
+        .score {
+            font-size: 44px;
+            line-height: 1.2;
+            font-weight: 800;
+            color: var(--green);
+            margin: 12px 0;
+        }
+
+        .score-caption {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .winner-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 13px;
+            margin: 25px 0;
+        }
+
+        .detail-box {
+            background: white;
+            padding: 15px;
+            border-radius: 11px;
+            border: 1px solid #dcefe3;
+        }
+
+        .detail-label {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--navy);
+            overflow-wrap: anywhere;
+        }
+
+        .coverage-track {
+            width: 100%;
+            height: 11px;
+            background: #dce7e1;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .coverage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0d9488, #22c55e);
+            border-radius: 20px;
+        }
+
+        .winner-reasons {
+            background: rgba(255,255,255,0.75);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 18px 0;
+        }
+
+        .winner-reasons h3 {
+            font-size: 15px;
+            margin-top: 0;
+        }
+
+        .winner-reasons ul {
+            margin-bottom: 0;
+            padding-left: 22px;
+        }
+
+        .winner-description {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            border-radius: 9px;
+            padding: 11px 19px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .btn-home {
+            background: var(--navy);
+            color: white;
+        }
+
+        .btn-home:hover {
+            background: #24466f;
+        }
+
+        /* INCOMPLETE PRODUCT */
+
+        .incomplete {
+            padding: 25px;
+            margin: 25px auto;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #fffdf5, #fff7df);
+            border: 1px solid #f2ce72;
+            box-shadow: 0 5px 18px rgba(180, 83, 9, 0.06);
+        }
+
+        .incomplete h2 {
+            color: #92400e;
+            margin-top: 0;
+        }
+
+        .incomplete h3 {
+            overflow-wrap: anywhere;
+        }
+
+        .warning {
+            color: var(--amber);
+            font-weight: bold;
+        }
+
+        .success {
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .danger {
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        /* CURRENCY NOTICE */
+
+        .note {
+            padding: 15px 18px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 11px;
+            margin: 22px 0;
+            color: #1e40af;
+            font-size: 13px;
+        }
+
+        /* SECTION HEADING */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 40px 0 17px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .result-count {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* COMPARISON TABLE */
+
+        .table-card {
+            overflow: hidden;
+            border-radius: 14px;
+            background: white;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1900px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: var(--navy);
+            color: white;
+            text-align: left;
+            padding: 15px 12px;
+            font-size: 12px;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            vertical-align: top;
+            max-width: 230px;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background: #eff6ff;
+        }
+
+        .product-name {
+            font-weight: bold;
+            color: var(--navy);
+            min-width: 180px;
+        }
+
+        .price-value {
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        .final-score {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--navy);
+            white-space: nowrap;
+        }
+
+        /* STATUS BADGES */
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .badge-success {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .badge-warning {
+            color: #92400e;
+            background: #fef3c7;
+        }
+
+        .badge-danger {
+            color: #991b1b;
+            background: #fee2e2;
+        }
+
+        .badge-neutral {
+            color: #475569;
+            background: #e2e8f0;
+        }
+
+        .table-link {
+            display: inline-block;
+            padding: 6px 10px;
+            background: #eff6ff;
+            border-radius: 7px;
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .table-link:hover {
+            background: #dbeafe;
+        }
+
+        /* EMPTY AND ERROR STATES */
+
+        .empty-state {
+            text-align: center;
+            padding: 35px;
+            color: var(--muted);
+        }
+
+        .empty-state h2 {
+            color: var(--navy);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 28px 15px;
+            margin-top: 50px;
+            background: var(--navy);
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #5eead4;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 15px 4%;
+            }
+
+            .container {
+                width: 94%;
+                margin: 22px auto;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .winner {
+                padding: 22px 18px;
+            }
+
+            .winner h2 {
+                font-size: 20px;
+            }
+
+            .score {
+                font-size: 36px;
+            }
+
+            .winner-details {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 20px;
+            }
+
+            .incomplete {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .winner-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            .navbar, footer, .back-button {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            .container {
+                width: 100%;
+                margin: 0;
+            }
+
+            .table-container {
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">Compare<span>AI</span></div>
+    <div class="nav-label">SMART PRODUCT COMPARISON PLATFORM</div>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>Product Comparison</h1>
+        <p>Compare products, evaluate listings and discover your best overall match.</p>
+    </div>
+
+    {% if best_product %}
+
+    <section class="winner">
+
+        <div class="winner-top">
+            <span class="winner-label">★ Best Overall Match</span>
+            <span class="badge badge-success">Eligible Recommendation</span>
+        </div>
+
+        <h2>CompareAI Recommendation</h2>
+
+        <h3>{{ best_product.name }}</h3>
+
+        <div class="score">
+            {{ best_product.final_score|floatformat:2 }}/100
+        </div>
+
+        <div class="score-caption">Final recommendation score</div>
+
+        <div class="winner-details">
+
+            <div class="detail-box">
+                <span class="detail-label">Website</span>
+                <div class="detail-value">{{ best_product.website }}</div>
+            </div>
+
+            <div class="detail-box">
+                <span class="detail-label">Original Listing Price</span>
+                <div class="detail-value">
+                    {% if best_product.price != None %}
+                        {{ best_product.currency }}
+                        {{ best_product.price|floatformat:2 }}
+                    {% else %}
+                        Not available
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="detail-box">
+                <span class="detail-label">Comparable Price (CAD)</span>
+                <div class="detail-value">
+                    {% if best_product.display_total_price_cad != None %}
+                        CAD {{ best_product.display_total_price_cad|floatformat:2 }}
+                    {% else %}
+                        Not available
+                    {% endif %}
+                </div>
+                <small>
+                    {% if best_product.shipping_included %}
+                        <span class="success">Including shipping</span>
+                    {% else %}
+                        <span class="warning">Shipping not confirmed</span>
+                    {% endif %}
+                </small>
+            </div>
+
+            <div class="detail-box">
+                <span class="detail-label">Information Coverage</span>
+                <div class="detail-value">{{ best_product.score_coverage }}%</div>
+
+                <div class="coverage-track">
+                    <div class="coverage-fill"
+                         style="width: {{ best_product.score_coverage }}%;">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        {% if recommendation_reasons %}
+        <div class="winner-reasons">
+            <h3>Why was this product recommended?</h3>
+
+            <ul>
+                {% for reason in recommendation_reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <p class="winner-description">
+            This is a rule-based comparison score calculated using
+            available price, product rating, seller trust, condition,
+            returns and specifications. It is not a probability.
+        </p>
+
+        {% if best_product.url %}
+        <a href="{{ best_product.url }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-primary">
+            View Recommended Product →
+        </a>
+        {% endif %}
+
+    </section>
+
+    <div class="note">
+        <strong>Currency information:</strong>
+
+        All comparable prices are normalized to CAD using the
+        latest available published USD-to-CAD reference rate.
+        Original listing prices are displayed separately.
+        Exchange rates are cached for 6 hours and may differ
+        from the final bank or card exchange rate.
+        Missing information is not treated as zero.
+    </div>
+
+    {% endif %}
+
+
+    {% if best_incomplete_product %}
+
+    <section class="incomplete">
+
+        <span class="badge badge-warning">⚠ Not Eligible</span>
+
+        <h2>Highest-Scoring Listing (Not Eligible)</h2>
+
+        <h3>{{ best_incomplete_product.name }}</h3>
+
+        <p>
+            <strong>Website:</strong>
+            {{ best_incomplete_product.website }}
+        </p>
+
+        <div class="winner-details">
+
+            <div class="detail-box">
+                <span class="detail-label">Final Score</span>
+                <div class="detail-value">
+                    {{ best_incomplete_product.final_score|floatformat:2 }}/100
+                </div>
+            </div>
+
+            <div class="detail-box">
+                <span class="detail-label">Information Coverage</span>
+                <div class="detail-value">
+                    {{ best_incomplete_product.score_coverage }}%
+                </div>
+            </div>
+
+        </div>
+
+        <h3>Why is this listing not eligible?</h3>
+
+        <ul>
+
+            {% if best_incomplete_product.score_coverage < 70 %}
+                <li class="warning">
+                    Information coverage is below the required 70%.
+                </li>
+            {% endif %}
+
+            {% if not best_incomplete_product.shipping_included %}
+                <li class="warning">
+                    Shipping cost is not confirmed. The total purchase
+                    cost cannot be verified.
+                </li>
+            {% endif %}
+
+            {% if best_incomplete_product.condition_warning %}
+                <li class="warning">
+                    {{ best_incomplete_product.condition_warning }}
+                </li>
+            {% endif %}
+
+            {% if best_incomplete_product.listing_warning %}
+                <li class="warning">
+                    {{ best_incomplete_product.listing_warning }}
+                </li>
+            {% endif %}
+
+            {% if best_incomplete_product.exclusion_reason %}
+                <li class="danger">
+                    {{ best_incomplete_product.exclusion_reason }}
+                </li>
+            {% endif %}
+
+            {% if best_incomplete_product.score_coverage >= 70 and best_incomplete_product.shipping_included and not best_incomplete_product.condition_warning and not best_incomplete_product.listing_warning and not best_incomplete_product.exclusion_reason %}
+                <li>
+                    This listing failed another recommendation eligibility
+                    rule. Check its recommendation status in the comparison table.
+                </li>
+            {% endif %}
+
+        </ul>
+
+        {% if best_incomplete_product.url %}
+            <a href="{{ best_incomplete_product.url }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+                View This Listing →
+            </a>
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+
+    <div class="section-heading">
+        <h2>Comparison Results</h2>
+        <span class="result-count">
+            {{ recommendations|length }} Listings Compared
+        </span>
+    </div>
+
+
+    <section class="table-card">
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Website</th>
+                        <th>Original Price</th>
+                        <th>Comparable Price (CAD)</th>
+                        <th>Rating</th>
+                        <th>Reviews</th>
+                        <th>Seller Feedback</th>
+                        <th>Condition</th>
+                        <th>Battery Health</th>
+                        <th>Listing Warning</th>
+                        <th>Shipping</th>
+                        <th>Returns</th>
+                        <th>Price Score</th>
+                        <th>Coverage</th>
+                        <th>Recommendation Status</th>
+                        <th>Scoring Details</th>
+                        <th>Final Score</th>
+                        <th>Product Link</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in recommendations %}
+
+                    <tr>
+
+                        <td class="product-name">
+                            {{ item.name }}
+                        </td>
+
+                        <td>{{ item.website }}</td>
+
+                        <td>
+                            {% if item.price != None %}
+                                {{ item.currency }}
+                                {{ item.price|floatformat:2 }}
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.display_total_price_cad != None %}
+                                <span class="price-value">
+                                    CAD {{ item.display_total_price_cad|floatformat:2 }}
+                                </span>
+
+                                {% if item.shipping_included %}
+                                    <br>
+                                    <span class="badge badge-success">
+                                        Includes shipping
+                                    </span>
+                                {% else %}
+                                    <br>
+                                    <span class="badge badge-warning">
+                                        Shipping unconfirmed
+                                    </span>
+                                {% endif %}
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.rating != None %}
+                                {{ item.rating }}/5
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </td>
+
+                        <td>{{ item.review_count|default:0 }}</td>
+
+                        <td>
+                            {% if item.seller_feedback_percentage != None %}
+                                {{ item.seller_feedback_percentage }}%
+                                ({{ item.seller_feedback_score|default:0 }} feedback)
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ item.condition|default:"Not available" }}
+                        </td>
+
+                        <td>
+                            {% if item.battery_health != None %}
+                                <span class="success">
+                                    {{ item.battery_health }}%
+                                </span>
+                            {% elif item.condition_warning %}
+                                <span class="warning">
+                                    {{ item.condition_warning }}
+                                </span>
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.listing_warning %}
+                                <span class="warning">
+                                    {{ item.listing_warning }}
+                                </span>
+                            {% else %}
+                                <span class="success">None reported</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.shipping %}
+                                {{ item.shipping }}
+                            {% else %}
+                                Not available
+                            {% endif %}
+
+                            {% if not item.shipping_included %}
+                                <br>
+                                <span class="warning">
+                                    Shipping unconfirmed
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.returns_accepted != None %}
+
+                                {% if item.returns_accepted %}
+                                    <span class="badge badge-success">Accepted</span>
+                                {% else %}
+                                    <span class="badge badge-danger">Not accepted</span>
+                                {% endif %}
+
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.price_score != None %}
+                                {{ item.price_score|floatformat:2 }}/100
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <strong>{{ item.score_coverage }}%</strong>
+
+                            <div class="coverage-track">
+                                <div class="coverage-fill"
+                                     style="width: {{ item.score_coverage }}%;">
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+
+                            {% if item.recommendation_eligible %}
+
+                                <span class="badge badge-success">
+                                    Eligible
+                                </span>
+
+                            {% elif item.recommendation_excluded %}
+
+                                <span class="badge badge-danger">
+                                    Excluded
+                                </span>
+                                <br>
+                                {{ item.exclusion_reason }}
+
+                            {% else %}
+
+                                <span class="badge badge-warning">
+                                    Not Eligible
+                                </span>
+
+                                {% if item.score_coverage < 70 %}
+                                    <br>Coverage below 70%.
+                                {% endif %}
+
+                                {% if not item.shipping_included %}
+                                    <br>Shipping not confirmed.
+                                {% endif %}
+
+                                {% if item.condition_warning %}
+                                    <br>{{ item.condition_warning }}
+                                {% endif %}
+
+                                {% if item.exclusion_reason %}
+                                    <br>{{ item.exclusion_reason }}
+                                {% endif %}
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {% for factor, score in item.score_factors.items %}
+                                <strong>{{ factor|title }}:</strong>
+                                {{ score }}/100
+                                <br>
+                            {% empty %}
+                                No scoring information
+                            {% endfor %}
+                        </td>
+
+                        <td>
+                            {% if item.final_score != None %}
+                                <span class="final-score">
+                                    {{ item.final_score|floatformat:2 }}/100
+                                </span>
+                            {% else %}
+                                Score missing
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.url %}
+                                <a href="{{ item.url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="table-link">
+                                    View Product →
+                                </a>
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="18">
+                            <div class="empty-state">
+                                <h2>No Products Found</h2>
+                                <p>
+                                    No matching products were selected
+                                    for comparison.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    {% if errors %}
+
+    <div class="note">
+        <strong>Retrieval warning:</strong>
+
+        Some selected eBay listings could not be retrieved.
+
+        Failed listing count: {{ errors|length }}.
+    </div>
+
+    {% endif %}
+
+
+    {% if not best_product and recommendations %}
+
+    <section class="incomplete">
+
+        <h2>No Eligible Best Overall Recommendation</h2>
+
+        <p>
+            Products were compared, but none currently meets all
+            recommendation eligibility requirements.
+        </p>
+
+        <p>
+            Review shipping costs, seller information, condition,
+            battery health and return policies before purchasing.
+        </p>
+
+    </section>
+
+    {% elif not recommendations %}
+
+    <section class="card empty-state">
+
+        <h2>No Products Selected</h2>
+
+        <p>
+            Please return to the search page and select products first.
+        </p>
+
+    </section>
+
+    {% endif %}
+
+
+    <div class="back-button" style="margin-top: 28px;">
+        <a href="{% url 'home' %}" class="btn btn-home">
+            ← Back to CompareAI Home
+        </a>
+    </div>
+
+</main>
+
+<footer>
+    <strong>CompareAI</strong> — Smarter Product Comparison
+    <br>
+    Compare products using price, ratings, seller trust and more.
+</footer>
+
+</body>
+</html>

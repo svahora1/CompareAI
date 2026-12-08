@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>CompareAI - Find Similar Products</title>
+
+    <style>
+        :root {
+            --navy: #142b4a;
+            --blue: #2563eb;
+            --teal: #0d9488;
+            --green: #15803d;
+            --background: #f3f6fb;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: var(--navy);
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.12);
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: #5eead4;
+        }
+
+        .nav-text {
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1150px;
+            width: 92%;
+            margin: 35px auto;
+        }
+
+        .hero {
+            background: linear-gradient(125deg, #142b4a, #2563eb);
+            color: white;
+            padding: 35px;
+            border-radius: 17px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 25px rgba(37,99,235,.15);
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            margin: 0 0 8px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            margin: 0;
+        }
+
+        /* SEARCH */
+
+        .search-card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+            margin-bottom: 30px;
+        }
+
+        .search-card form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 180px;
+            padding: 13px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+            background: var(--blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        /* SECTION */
+
+        .section {
+            margin-top: 35px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .section-count {
+            background: #e0e7ff;
+            color: #3730a3;
+            border-radius: 30px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* PRODUCT CARDS */
+
+        .product {
+            background: var(--white);
+            padding: 21px;
+            margin: 15px 0;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 14px rgba(15,23,42,.035);
+            transition: .2s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px rgba(15,23,42,.09);
+            border-color: #bfdbfe;
+        }
+
+        .product-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .product h3 {
+            color: var(--navy);
+            font-size: 17px;
+            margin: 13px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .select-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--blue);
+            cursor: pointer;
+        }
+
+        .source {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .price {
+            color: var(--green);
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .similarity {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .condition {
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .product-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 13px;
+            background: #eff6ff;
+            color: var(--blue);
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .product-link:hover {
+            background: #dbeafe;
+        }
+
+        .source-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #e0f2fe;
+            color: #075985;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* COMPARE BUTTON */
+
+        .compare-area {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 23px;
+            border-radius: 13px;
+            margin-top: 28px;
+            text-align: center;
+        }
+
+        .compare-button {
+            padding: 14px 28px;
+            background: linear-gradient(120deg, #2563eb, #0d9488);
+            color: white;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+        }
+
+        .compare-button:hover {
+            background: linear-gradient(120deg, #1d4ed8, #0f766e);
+        }
+
+        /* EMPTY AND ERROR MESSAGES */
+
+        .empty {
+            background: white;
+            border: 1px dashed #cbd5e1;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 15px;
+            border-radius: 9px;
+            color: #991b1b;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 28px;
+            color: var(--blue);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: var(--navy);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #5eead4;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 94%;
+                margin: 20px auto;
+            }
+
+            .hero {
+                padding: 25px 20px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .product {
+                padding: 17px;
+            }
+
+            .search-card form {
+                flex-direction: column;
+            }
+
+            .search-card button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">Compare<span>AI</span></div>
+    <div class="nav-text">SMART PRODUCT DISCOVERY</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Find Similar Products</h1>
+        <p>
+            Discover matching products from your database and live
+            eBay Canada listings.
+        </p>
+    </section>
+
+    <section class="search-card">
+
+        <h2>Search for a Product</h2>
+
+        <form method="GET" action="{% url 'compare' %}">
+            <input
+                type="text"
+                name="q"
+                value="{{ search }}"
+                placeholder="Example: Apple iPhone 17 256GB"
+                required
+            >
+
+            <button type="submit">Search Products</button>
+        </form>
+
+    </section>
+
+
+    {% if search %}
+
+        <h2>Matching Results for "{{ search }}"</h2>
+
+        <form method="GET" action="{% url 'compare_products' %}">
+
+            <input type="hidden" name="q" value="{{ search }}">
+
+            <!-- DATABASE PRODUCTS -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>CompareAI Database Products</h2>
+                    <span class="section-count">
+                        Database
+                    </span>
+                </div>
+
+                {% if results %}
+
+                    <p class="source">
+                        {{ results|length }} matching database products found.
+                    </p>
+
+                    {% for item in results %}
+
+                        <article class="product">
+
+                            <div class="product-top">
+
+                                <label class="select-label">
+                                    <input
+                                        type="checkbox"
+                                        name="products"
+                                        value="{{ item.product.id }}"
+                                    >
+                                    Select for comparison
+                                </label>
+
+                                <span class="source-badge">
+                                    Database Product
+                                </span>
+
+                            </div>
+
+                            <h3>{{ item.product.name }}</h3>
+
+                            <p>
+                                <strong>Brand:</strong>
+                                {{ item.product.brand|default:"Not available" }}
+                            </p>
+
+                            <p class="source">
+                                Website: {{ item.product.website_name }}
+                            </p>
+
+                            <p class="price">
+                                Price:
+                                {{ item.product.currency }}
+                                {{ item.product.price|default:"Not available" }}
+                            </p>
+
+                            <p>
+                                <strong>Rating:</strong>
+                                {{ item.product.rating|default:"Not available" }}/5
+                            </p>
+
+                            <p class="condition">
+                                <strong>Condition:</strong>
+                                {{ item.condition|default:"Not specified" }}
+                            </p>
+
+                            <span class="similarity">
+                                Similarity: {{ item.similarity }}%
+                            </span>
+
+                            {% if item.product.product_url %}
+                                <br>
+                                <a
+                                    href="{{ item.product.product_url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="product-link"
+                                >
+                                    Visit Website →
+                                </a>
+                            {% endif %}
+
+                        </article>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty">
+                        No matching database products found.
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- LIVE EBAY PRODUCTS -->
+
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Live eBay Canada Products</h2>
+                    <span class="section-count">
+                        Live Listings
+                    </span>
+                </div>
+
+                {% if ebay_error %}
+
+                    <div class="error">
+                        Unable to retrieve eBay listings.
+                        Please try again later.
+                    </div>
+
+                {% elif ebay_results %}
+
+                    <p class="source">
+                        {{ ebay_results|length }} matching eBay listings found.
+                    </p>
+
+                    {% for item in ebay_results %}
+
+                        <article class="product">
+
+                            <div class="product-top">
+
+                                <label class="select-label">
+                                    <input
+                                        type="checkbox"
+                                        name="ebay_items"
+                                        value="{{ item.product.itemId }}"
+                                    >
+                                    Select for comparison
+                                </label>
+
+                                <span class="source-badge">
+                                    eBay Canada
+                                </span>
+
+                            </div>
+
+                            <h3>{{ item.product.title }}</h3>
+
+                            <p class="source">
+                                Source: eBay Canada
+                            </p>
+
+                            <p class="price">
+                                Price:
+                                {{ item.product.price.currency }}
+                                {{ item.product.price.value }}
+                            </p>
+
+                            <p class="condition">
+                                <strong>Condition:</strong>
+                                {{ item.product.condition|default:"Not available" }}
+                            </p>
+
+                            <span class="similarity">
+                                Title Similarity: {{ item.similarity }}%
+                            </span>
+
+                            {% if item.product.itemWebUrl %}
+                                <br>
+                                <a
+                                    href="{{ item.product.itemWebUrl }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="product-link"
+                                >
+                                    View on eBay →
+                                </a>
+                            {% endif %}
+
+                        </article>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty">
+                        No matching eBay listings found.
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- COMPARE SELECTED PRODUCTS -->
+
+            <div class="compare-area">
+
+                <h3>Ready to Compare?</h3>
+
+                <p class="source">
+                    Select the products you want to compare
+                    and let CompareAI evaluate them.
+                </p>
+
+                <button type="submit" class="compare-button">
+                    Compare Selected Products →
+                </button>
+
+            </div>
+
+        </form>
+
+        <a href="/" class="back">
+            ← Back to Homepage
+        </a>
+
+    {% else %}
+
+        <div class="empty">
+            <h2>Start Your Product Search</h2>
+            <p>
+                Enter a product name above to discover matching
+                products from available sources.
+            </p>
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    <strong>CompareAI</strong> — Smarter Product Discovery
+    <br>
+    Find. Match. Compare. Choose Better.
+</footer>
+
+</body>
+</html>

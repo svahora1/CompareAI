@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CompareAI - Product Matching</title>
+</head>
+<body>
+
+    <h1>CompareAI</h1>
+    <h2>Find Similar Products</h2>
+
+    <form method="GET" action="{% url 'compare' %}">
+        <input
+            type="text"
+            name="search"
+            placeholder="Enter product name"
+            value="{{ search }}"
+        >
+
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    {% for item in results %}
+        <div>
+            <h3>{{ item.product.name }}</h3>
+
+            <p>Similarity: {{ item.similarity }}%</p>
+
+            <p>Price: {{ item.product.price }}</p>
+        </div>
+        <hr>
+    {% empty %}
+        <p>No similar products found.</p>
+    {% endfor %}
+
+</body>
+</html>

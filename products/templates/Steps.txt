@@ -1,0 +1,7 @@
+!pip install numpy matplotlib pillow
+
+Open Jupyter Notebook.
+
+Open Python notebook.
+
+Save the given code and run the complete code.

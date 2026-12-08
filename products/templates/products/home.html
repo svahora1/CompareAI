@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>CompareAI - Smart Product Comparison</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        :root {
+            --primary: #5746e8;
+            --secondary: #0d9488;
+            --dark: #172554;
+            --light: #f5f6fc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--light);
+            font-family: Arial, sans-serif;
+            color: #263247;
+            margin: 0;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,.04);
+        }
+
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+
+        .brand-ai {
+            color: var(--secondary);
+        }
+
+        .nav-tagline {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 95px 20px 90px;
+            background: linear-gradient(135deg, #e8eaff, #ffffff 55%, #e0f7f4);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(87,70,232,.07);
+            top: -130px;
+            left: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: #eeecff;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: .7px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-weight: 800;
+            font-size: clamp(36px, 5vw, 62px);
+            line-height: 1.15;
+            color: var(--dark);
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            color: #64748b;
+            font-size: 17px;
+            max-width: 650px;
+            margin: 20px auto;
+            line-height: 1.8;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            max-width: 720px;
+            margin: 35px auto 15px;
+        }
+
+        .search-box .form-control {
+            border: 1px solid #dbe0ed;
+            padding: 18px;
+            font-size: 16px;
+            box-shadow: 0 7px 25px rgba(40,50,100,.07);
+        }
+
+        .search-box .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(87,70,232,.12);
+        }
+
+        .search-button {
+            background: var(--primary);
+            border: none;
+            padding: 0 27px;
+            font-weight: bold;
+        }
+
+        .search-button:hover {
+            background: #4333c7;
+        }
+
+        .search-hint {
+            color: #8490a5;
+            font-size: 12px;
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            padding: 75px 15px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 32px;
+        }
+
+        .section-heading p {
+            color: #718096;
+            margin-top: 10px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 17px;
+            border: 1px solid #e8eaf2;
+            height: 100%;
+            transition: .25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 14px 30px rgba(40,50,100,.09);
+            border-color: #d5d0ff;
+        }
+
+        .feature-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: #eeecff;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: var(--dark);
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* HOW IT WORKS */
+
+        .how-section {
+            background: white;
+            padding: 75px 15px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step-number {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .step-card p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        /* RECOMMENDATION BANNER */
+
+        .recommendation-section {
+            padding: 65px 15px;
+        }
+
+        .recommendation-banner {
+            background: linear-gradient(120deg, #172554, #5746e8);
+            color: white;
+            padding: 42px 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .recommendation-banner h2 {
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .recommendation-banner p {
+            color: #e0e7ff;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        .recommendation-tag {
+            display: inline-block;
+            margin-top: 20px;
+            background: rgba(255,255,255,.15);
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #172554;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 30px 15px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #a5b4fc;
+        }
+
+        @media(max-width: 576px) {
+            .hero {
+                padding: 65px 15px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .search-box .input-group {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .search-box .form-control,
+            .search-button {
+                width: 100%;
+                min-height: 52px;
+                border-radius: 8px !important;
+            }
+
+            .section-heading h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            Compare<span class="brand-ai">AI</span>
+        </a>
+
+        <span class="nav-tagline">
+            Smart Shopping Assistant
+        </span>
+
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            SMARTER PRODUCT DISCOVERY
+        </div>
+
+        <h1>
+            Compare Products.<br>
+            <span>Choose Smarter.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover matching products, compare prices, examine
+            product information and find recommendations
+            using CompareAI.
+        </p>
+
+        <!-- EXISTING SEARCH FUNCTIONALITY -->
+
+        <form
+            class="search-box"
+            action="/compare/"
+            method="get"
+        >
+
+            <div class="input-group input-group-lg">
+
+                <input
+                    class="form-control"
+                    type="text"
+                    name="q"
+                    placeholder="Search a product, e.g. Apple iPhone 16"
+                    required
+                >
+
+                <button
+                    class="btn btn-primary search-button"
+                    type="submit"
+                >
+                    Compare Now →
+                </button>
+
+            </div>
+
+        </form>
+
+        <p class="search-hint">
+            Search products and explore available matching listings.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <h2>What Can You Compare?</h2>
+
+            <p>
+                Important factors that help you make an informed
+                product decision.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">💰</div>
+
+                    <h3>Prices & Deals</h3>
+
+                    <p>
+                        Compare available listing prices and
+                        normalize supported USD and CAD prices
+                        into Canadian dollars.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">⚙️</div>
+
+                    <h3>Product Matching</h3>
+
+                    <p>
+                        Identify similar products using product
+                        names, brands, model numbers, storage,
+                        condition and other detected variants.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">🤖</div>
+
+                    <h3>Smart Recommendations</h3>
+
+                    <p>
+                        Evaluate available price, ratings,
+                        seller trust, condition, returns
+                        and specifications using weighted scoring.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">⭐</div>
+
+                    <h3>Ratings & Reviews</h3>
+
+                    <p>
+                        Consider available product ratings
+                        and review counts when evaluating
+                        product options.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">🛡️</div>
+
+                    <h3>Seller & Condition Checks</h3>
+
+                    <p>
+                        Examine available seller feedback,
+                        item condition, battery health
+                        and return information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">📊</div>
+
+                    <h3>Transparent Scores</h3>
+
+                    <p>
+                        Review recommendation scores,
+                        information coverage and eligibility
+                        explanations before making a decision.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="how-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <h2>How CompareAI Works</h2>
+
+            <p>
+                Three simple steps to compare your product choices.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="step-card">
+
+                    <div class="step-number">1</div>
+
+                    <h3>Search</h3>
+
+                    <p>
+                        Enter the name of the product you
+                        want to find and compare.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="step-card">
+
+                    <div class="step-number">2</div>
+
+                    <h3>Select & Compare</h3>
+
+                    <p>
+                        Select matching products from
+                        available database and eBay listings.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="step-card">
+
+                    <div class="step-number">3</div>
+
+                    <h3>Explore Recommendations</h3>
+
+                    <p>
+                        Examine comparison scores, coverage,
+                        warnings and the best eligible match.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RECOMMENDATION BANNER -->
+
+<section class="recommendation-section">
+
+    <div class="container">
+
+        <div class="recommendation-banner">
+
+            <h2>Make Better Shopping Decisions</h2>
+
+            <p>
+                CompareAI evaluates available product information
+                instead of relying on price alone. Its recommendation
+                system also considers seller trust, product condition,
+                ratings, returns and specifications.
+            </p>
+
+            <div class="recommendation-tag">
+                Find. Match. Compare. Choose Better.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <strong>CompareAI</strong>
+
+    <p class="mb-1 mt-2">
+        Smart Product Comparison and Recommendation Platform
+    </p>
+
+    <p class="mb-0">
+        &copy; 2026 CompareAI. All rights reserved.
+    </p>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
